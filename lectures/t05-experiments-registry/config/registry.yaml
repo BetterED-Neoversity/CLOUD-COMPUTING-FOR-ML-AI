@@ -1,0 +1,53 @@
+# Settings of the Topic 5 lab, read by the steps in steps/.
+# Prices: AWS price list of Amazon SageMaker, us-east-1 (on-demand, per hour); check the current price in the AWS Pricing Calculator (https://calculator.aws/).
+region: us-east-1
+# The ETA image of this topic (make image): trials and endpoints run on it.
+image_tag: eta-0.2.0
+
+mlflow:
+  # the experiment is <prefix>-eta, an output of the stack registry (one per student in the shared App)
+  # presigned URL of the UI: valid 5-300 s, the session 30 min - 12 h
+  url_expires_s: 300
+  session_s: 3600
+
+# The homework 2 run registered and approved as «current»: the first of these run folder prefixes
+# of Topic 4 that has a completed run (run2, otherwise run1).
+current:
+  runs: [run2, run1]
+
+tuning:
+  strategy: Bayesian
+  objective: valid_mae
+  objective_type: Minimize
+  metric_regex: "valid_mae=([0-9.]+);"
+  max_jobs: 4
+  # one trial at a time: the Spot quota of the account is shared by the whole cohort (make preflight)
+  max_parallel_jobs: 1
+  max_runtime_s: 1800          # the whole tuning job: four trials one after another fit in 30 min
+  start_attempts: 10           # ResourceLimitExceeded at the start: try again, every start_pause_s
+  start_pause_s: 60
+  static:                      # passed to every trial unchanged
+    max-iter: 300
+    step-iterations: 50
+    seed: 42
+  ranges:
+    learning-rate: {type: continuous, min: 0.02, max: 0.3, scaling: Logarithmic}
+    max-leaf-nodes: {type: integer, min: 15, max: 127}
+    min-samples-leaf: {type: integer, min: 10, max: 100}
+
+# One trial = one Spot training job, as in homework 2.
+# 300 trees train in about 6 s (Topic 4, local run on the real data): a trial is mostly the start of
+# its container. The caps stop a hung trial early: on-demand ceiling 4 x 600 s x $0.115 / 3600 = $0.077.
+trial: {instance_type: ml.m5.large, instance_count: 1, max_runtime_s: 600, max_wait_s: 1200, volume_gb: 5}
+
+registry:
+  content_types: [application/json]
+  response_types: [application/json]
+  inference_instances: [ml.t2.medium, ml.m5.large]
+  # CustomerMetadataProperties.hyperparameters: kv («key=value key=value») or json; docs/model-package.md lists the keys.
+  # The API pattern of the values has no { } " , so kv is the default; json is only for a service that accepts it.
+  hyperparameters_format: kv
+
+prices_usd_per_hour:
+  ml.m5.large: 0.115
+  ml.t3.medium: 0.05

@@ -1,0 +1,24 @@
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Data downloaded by the practice steps and the notebooks
+*.parquet
+taxi_zone_lookup.csv
+
+# Never commit credentials or evidence archives with account data
+.env
+*.env
+*.pem
+*.zip
+
+# Terraform (from Topic 2)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+profile-local.md

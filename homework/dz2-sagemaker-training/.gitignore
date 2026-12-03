@@ -1,0 +1,20 @@
+# What stays out of your repository: state, plans with your account number, local data.
+# The evidence goes into hw2-evidence.zip (make zip), not into git.
+data/*
+!data/.gitkeep
+evidence/*
+!evidence/.gitkeep
+train/backend.hcl
+train/terraform.tfvars
+train/tfplan
+train/.terraform/
+ingest/backend.hcl
+ingest/terraform.tfvars
+ingest/image.auto.tfvars
+ingest/tfplan
+ingest/.terraform/
+ingest/.terraform.lock.hcl
+train/.terraform.lock.hcl
+*.zip
+build/
+__pycache__/

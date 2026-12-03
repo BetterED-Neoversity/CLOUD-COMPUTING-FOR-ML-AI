@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StartOnePipeline",
+      "Effect": "Allow",
+      "Action": "sagemaker:StartPipelineExecution",
+      "Resource": "${pipeline_arn}"
+    }
+  ]
+}

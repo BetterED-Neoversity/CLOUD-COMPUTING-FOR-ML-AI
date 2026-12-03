@@ -1,0 +1,8 @@
+-- Dataset-level rule of homework 2: one query over the whole version, not one row.
+-- In Athena {table} is the Glue table of curated/ (tlc_lake.<table>); in the test it is a DuckDB view.
+-- A month fails when more than 5% of its trips have zero or negative distance, or when it has
+-- less than half the rows of the median month (a truncated file).
+-- Contract of the query (tests/test_dataset_rule.py relies on it): columns year, month first and
+-- failed (boolean) last; the median written as approx_percentile(rows, 0.5) (Athena/Trino; the test
+-- swaps it for DuckDB's quantile_cont); the table as {table}: in Athena <prefix with _>_lake.curated_green.
+-- TODO(B): the query: one row per month with year, month, rows, zero_distance_share and failed (boolean)

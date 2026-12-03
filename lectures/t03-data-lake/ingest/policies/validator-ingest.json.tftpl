@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ConsumeTheQueue",
+      "Effect": "Allow",
+      "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+      "Resource": "${queue_arn}"
+    },
+    {
+      "Sid": "ReadTheVersionOfTheEvent",
+      "Effect": "Allow",
+      "Action": "s3:GetObjectVersion",
+      "Resource": "arn:aws:s3:::${data_bucket}/raw/*"
+    },
+    {
+      "Sid": "CheckWhatIsAlreadyWritten",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::${data_bucket}/validated/*",
+        "arn:aws:s3:::${data_bucket}/quarantine/*"
+      ]
+    },
+    {
+      "Sid": "MissingKeyIs404Not403",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${data_bucket}"
+    },
+    {
+      "Sid": "WriteOwnLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:${region}:${account_id}:log-group:${log_group}:*"
+    }
+  ]
+}

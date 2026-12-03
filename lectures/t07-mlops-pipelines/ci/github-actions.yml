@@ -1,0 +1,74 @@
+# CI of the ETA repository: copy to .github/workflows/eta-train.yml of your repository
+# (make ci-config prepares ci/config.json with ACCOUNT_ID for the account number; deploy fills it in).
+#
+# test   on every push and pull request: unit tests, the definition offline, Terraform, secrets
+# deploy only on main, after test: an OIDC session of the role <prefix>-eta-ci, then upsert
+#
+# Repository variables (Settings → Secrets and variables → Actions → Variables), not secrets:
+#   AWS_ROLE_ARN   output roles.ci of the stack pipeline
+#   AWS_REGION     us-east-1
+# No access keys anywhere: the role trusts only tokens of this repository and branch.
+name: eta-train
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Dependencies of the course
+        run: pip install -r requirements.txt
+      - name: Unit tests and the definition offline
+        working-directory: lectures/t07-mlops-pipelines
+        run: |
+          PYTHONPATH=.:../t02-iac-containers/tlc-prep/src python -m unittest discover -s tests -v
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.16.6"
+      - name: Terraform fmt, validate, test with mocks
+        working-directory: lectures/t07-mlops-pipelines/pipeline
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false
+          terraform validate
+          terraform test
+      - name: No secrets in the history
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --exit-code 1
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: eta-ci-${{ github.run_id }}
+      - name: The account number of the session in place of ACCOUNT_ID
+        working-directory: lectures/t07-mlops-pipelines
+        run: |
+          account=$(aws sts get-caller-identity --query Account --output text)
+          sed -i "s/ACCOUNT_ID/$account/g" ci/config.json
+      - name: Update the pipeline with the code of this commit
+        working-directory: lectures/t07-mlops-pipelines
+        run: python -m eta_train upsert --config ci/config.json --code-version "${GITHUB_SHA::12}"

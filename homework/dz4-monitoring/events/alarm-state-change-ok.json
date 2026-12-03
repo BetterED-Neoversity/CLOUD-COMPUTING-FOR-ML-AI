@@ -1,0 +1,31 @@
+{
+  "version": "0",
+  "id": "c4c1c1c9-6542-e61b-6ef0-8c4d36933a92",
+  "detail-type": "CloudWatch Alarm State Change",
+  "source": "aws.cloudwatch",
+  "account": "111122223333",
+  "time": "YYYY-MM-DDT09:35:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:cloudwatch:us-east-1:111122223333:alarm:tlc-eta-retrain-needed"
+  ],
+  "detail": {
+    "alarmName": "tlc-eta-retrain-needed",
+    "state": {
+      "value": "OK",
+      "reason": "tlc-eta-cbd-fee-share transitioned to ALARM at YYYY-MM-DD 09:34:00 UTC",
+      "timestamp": "YYYY-MM-DDT09:35:00.000+0000"
+    },
+    "previousState": {
+      "value": "ALARM",
+      "reason": "",
+      "timestamp": "YYYY-MM-DDT10:15:00.000+0000"
+    },
+    "configuration": {
+      "alarmRule": "ALARM(\"tlc-eta-mae-cbd\") OR ALARM(\"tlc-eta-cbd-fee-share\")",
+      "actionsSuppressor": "",
+      "actionsSuppressorWaitPeriod": 0,
+      "actionsSuppressorExtensionPeriod": 0
+    }
+  }
+}

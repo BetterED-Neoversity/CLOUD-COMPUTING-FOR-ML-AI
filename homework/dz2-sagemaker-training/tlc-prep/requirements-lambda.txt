@@ -1,0 +1,2 @@
+# Dependencies of the lambda target only. aws-lambda-powertools: the EMF metrics of the front (homework 4, Topic 8).
+aws-lambda-powertools==3.36.0

@@ -1,0 +1,37 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadReplayDays",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::${data_bucket}/${replay_prefix}*"
+    },
+    {
+      "Sid": "ReadReplayStart",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "${param_arn}"
+    },
+    {
+      "Sid": "CallFrontThroughItsUrl",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunctionUrl",
+      "Resource": "${front_arn}",
+      "Condition": { "StringEquals": { "lambda:FunctionUrlAuthType": "AWS_IAM" } }
+    },
+    {
+      "Sid": "SecondPermissionOfFunctionUrls",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": "${front_arn}",
+      "Condition": { "Bool": { "lambda:InvokedViaFunctionUrl": "true" } }
+    },
+    {
+      "Sid": "OwnLogGroup",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "${replay_logs}:*"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadTheEndpointAndTheRegistry",
+      "Effect": "Allow",
+      "Action": ["sagemaker:DescribeEndpoint", "sagemaker:DescribeEndpointConfig", "sagemaker:DescribeModel", "sagemaker:DescribeModelPackage"],
+      "Resource": [
+        "arn:aws:sagemaker:${region}:${account_id}:endpoint/${endpoint_name}",
+        "arn:aws:sagemaker:${region}:${account_id}:endpoint-config/*",
+        "arn:aws:sagemaker:${region}:${account_id}:model/*",
+        "${package_arns}"
+      ]
+    },
+    {
+      "Sid": "NewModelAndConfigWithTheCourseName",
+      "Effect": "Allow",
+      "Action": ["sagemaker:CreateModel", "sagemaker:CreateEndpointConfig", "sagemaker:AddTags"],
+      "Resource": [
+        "arn:aws:sagemaker:${region}:${account_id}:model/${prefix}-eta-v*",
+        "arn:aws:sagemaker:${region}:${account_id}:endpoint-config/${prefix}-eta-v*"
+      ]
+    },
+    {
+      "Sid": "SwitchAndCallOnlyThisEndpoint",
+      "Effect": "Allow",
+      "Action": ["sagemaker:UpdateEndpoint", "sagemaker:InvokeEndpoint"],
+      "Resource": "arn:aws:sagemaker:${region}:${account_id}:endpoint/${endpoint_name}"
+    },
+    {
+      "Sid": "SwitchOnlyToTheCourseConfigs",
+      "Effect": "Allow",
+      "Action": "sagemaker:UpdateEndpoint",
+      "Resource": "arn:aws:sagemaker:${region}:${account_id}:endpoint-config/${prefix}-eta-v*"
+    },
+    {
+      "Sid": "PassTheModelRoleToSageMaker",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "${model_role_arn}",
+      "Condition": {"StringEquals": {"iam:PassedToService": "sagemaker.amazonaws.com"}}
+    },
+    {
+      "Sid": "RollbackArnsInParameterStore",
+      "Effect": "Allow",
+      "Action": ["ssm:GetParameter", "ssm:PutParameter"],
+      "Resource": [
+        "arn:aws:ssm:${region}:${account_id}:parameter${param_prefix}/previous-model-package-arn",
+        "arn:aws:ssm:${region}:${account_id}:parameter${param_prefix}/current-model-package-arn"
+      ]
+    },
+    {
+      "Sid": "TellWhenAnInvocationFailed",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "${topic_arn}"
+    },
+    {
+      "Sid": "OwnLogGroup",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:${region}:${account_id}:log-group:${log_group}:*"
+    }
+  ]
+}

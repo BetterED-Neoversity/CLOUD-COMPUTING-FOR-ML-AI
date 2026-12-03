@@ -1,0 +1,12 @@
+[
+  {"id": "en-1", "language": "en", "question": "What does RatecodeID 5 mean in the Green taxi trip records?", "source": "data_dictionary_trip_records_green.pdf", "expect": ["negotiated"]},
+  {"id": "en-2", "language": "en", "question": "Which values can trip_type take, and what do they mean?", "source": "data_dictionary_trip_records_green.pdf", "expect": ["street-hail", "dispatch"]},
+  {"id": "en-3", "language": "en", "question": "Are cash tips included in tip_amount?", "source": "data_dictionary_trip_records_green.pdf", "expect": ["credit card"]},
+  {"id": "en-4", "language": "en", "question": "What is cbd_congestion_fee, and from which date is it charged?", "source": "data_dictionary_trip_records_green.pdf", "expect": ["congestion relief zone", "2025"]},
+  {"id": "en-5", "language": "en", "question": "What does payment_type 3 mean?", "source": "data_dictionary_trip_records_green.pdf", "expect": ["no charge"]},
+  {"id": "uk-1", "language": "uk", "question": "У якому префіксі бакета data лежать документи для бази знань?", "source": "course-system-uk.md", "expect": ["docs/"]},
+  {"id": "uk-2", "language": "uk", "question": "Які дні відкладено як replay holdout і яка тема вперше їх використовує?", "source": "course-system-uk.md", "expect": ["25", "31", "6"]},
+  {"id": "uk-3", "language": "uk", "question": "Які три теги мають усі ресурси курсу?", "source": "course-system-uk.md", "expect": ["course", "component", "owner"]},
+  {"id": "uk-4", "language": "uk", "question": "Де лежить місячний manifest валідованих даних?", "source": "course-system-uk.md", "expect": ["validated/manifests"]},
+  {"id": "uk-5", "language": "uk", "question": "Які файли з результатами слід зберегти перед видаленням стека rag?", "source": "course-system-uk.md", "expect": ["eval.csv", "metrics.json"]}
+]

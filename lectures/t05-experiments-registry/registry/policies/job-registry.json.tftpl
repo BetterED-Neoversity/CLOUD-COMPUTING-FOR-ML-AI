@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LogToOwnMlflowApp",
+      "Effect": "Allow",
+      "Action": ["sagemaker:CallMlflowAppApi", "sagemaker-mlflow:*"],
+      "Resource": "${mlflow_arn}"
+    },
+    {
+      "Sid": "ListFeatures",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${data_bucket}",
+      "Condition": {"StringLike": {"s3:prefix": ["features/*"]}}
+    },
+    {
+      "Sid": "ReadFeatures",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::${data_bucket}/features/*"
+    },
+    {
+      "Sid": "ReadModelsWriteTuningRegistryCode",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetObject"],
+      "Resource": ["arn:aws:s3:::${models_bucket}", "arn:aws:s3:::${models_bucket}/*"]
+    },
+    {
+      "Sid": "WriteTuningRegistryCodeMlflow",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::${models_bucket}/mlflow/*",
+        "arn:aws:s3:::${models_bucket}/tuning/*",
+        "arn:aws:s3:::${models_bucket}/registry/*",
+        "arn:aws:s3:::${models_bucket}/code/*"
+      ]
+    }
+  ]
+}

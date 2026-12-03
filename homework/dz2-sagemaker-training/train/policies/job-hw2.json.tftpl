@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListInputPrefixes",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${data_bucket}",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["validated/manifests/*", "curated/*", "features/*", "raw/taxi_zone_lookup.csv"]
+        }
+      }
+    },
+    {
+      "Sid": "ReadManifestsCuratedFeatures",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:GetObjectVersion"],
+      "Resource": [
+        "arn:aws:s3:::${data_bucket}/validated/manifests/*",
+        "arn:aws:s3:::${data_bucket}/curated/*",
+        "arn:aws:s3:::${data_bucket}/features/*",
+        "arn:aws:s3:::${data_bucket}/raw/taxi_zone_lookup.csv"
+      ]
+    },
+    {
+      "Sid": "WriteFeatures",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::${data_bucket}/features/*"
+    },
+    {
+      "Sid": "ModelsCodeCheckpointsEvaluation",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetObject", "s3:PutObject"],
+      "Resource": ["arn:aws:s3:::${models_bucket}", "arn:aws:s3:::${models_bucket}/*"]
+    }
+  ]
+}

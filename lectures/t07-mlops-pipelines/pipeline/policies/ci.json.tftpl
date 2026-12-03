@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateOrUpdateOnlyThisPipeline",
+      "Effect": "Allow",
+      "Action": ["sagemaker:CreatePipeline", "sagemaker:UpdatePipeline", "sagemaker:DescribePipeline", "sagemaker:AddTags", "sagemaker:ListTags"],
+      "Resource": "${pipeline_arn}"
+    },
+    {
+      "Sid": "PassOnlyThePipelineRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "${pipeline_role_arn}",
+      "Condition": {"StringEquals": {"iam:PassedToService": "sagemaker.amazonaws.com"}}
+    },
+    {
+      "Sid": "UploadTheCodeOfTheSteps",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::${models_bucket}/pipelines/eta-train/code/*"
+    },
+    {
+      "Sid": "TheSdkChecksTheBucketExists",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${models_bucket}"
+    }
+  ]
+}

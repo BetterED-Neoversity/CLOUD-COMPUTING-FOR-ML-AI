@@ -1,0 +1,67 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListOwnPrefixes",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${data_bucket}",
+      "Condition": { "StringLike": { "s3:prefix": ["curated/*", "features/*"] } }
+    },
+    {
+      "Sid": "ReadCuratedAndFeatures",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::${data_bucket}/curated/*",
+        "arn:aws:s3:::${data_bucket}/features/*"
+      ]
+    },
+    {
+      "Sid": "WriteFeatures",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::${data_bucket}/features/*"
+    },
+    {
+      "Sid": "ReadWriteModels",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetObject", "s3:PutObject"],
+      "Resource": ["arn:aws:s3:::${models_bucket}", "arn:aws:s3:::${models_bucket}/*"]
+    },
+    {
+      "Sid": "PullOwnImage",
+      "Effect": "Allow",
+      "Action": ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer", "ecr:BatchCheckLayerAvailability"],
+      "Resource": "arn:aws:ecr:${region}:${account_id}:repository/${repository}"
+    },
+    {
+      "Sid": "EcrLoginHasNoResource",
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    },
+    {
+      "Sid": "WriteJobLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"],
+      "Resource": [
+        "arn:aws:logs:${region}:${account_id}:log-group:/aws/sagemaker/ProcessingJobs:*",
+        "arn:aws:logs:${region}:${account_id}:log-group:/aws/sagemaker/TrainingJobs:*"
+      ]
+    },
+    {
+      "Sid": "CreateJobLogGroups",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "arn:aws:logs:${region}:${account_id}:log-group:/aws/sagemaker/*"
+    },
+    {
+      "Sid": "JobMetrics",
+      "Effect": "Allow",
+      "Action": "cloudwatch:PutMetricData",
+      "Resource": "*",
+      "Condition": { "StringLike": { "cloudwatch:namespace": "/aws/sagemaker/*" } }
+    }
+  ]
+}

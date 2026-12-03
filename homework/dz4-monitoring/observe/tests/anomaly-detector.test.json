@@ -1,0 +1,8 @@
+{
+ "SingleMetricAnomalyDetector": {"Namespace": "AWS/SageMaker", "MetricName": "Invocations", "Dimensions": [], "Stat": "Sum"},
+ "Configuration": {"ExcludedTimeRanges": [
+  {"StartTime": "YYYY-MM-DDT09:00:00Z", "EndTime": "YYYY-MM-DDT09:00:00Z"},
+  {"StartTime": "YYYY-MM-DDT09:00:00Z", "EndTime": "YYYY-MM-DDT09:00:00Z"},
+  {"StartTime": "YYYY-MM-DDT09:00:00Z", "EndTime": "YYYY-MM-DDT09:00:00Z"}
+ ], "MetricTimezone": "UTC"}
+}

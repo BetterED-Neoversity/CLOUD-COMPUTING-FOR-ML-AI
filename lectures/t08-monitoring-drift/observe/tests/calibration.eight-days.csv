@@ -1,0 +1,5 @@
+signal,feature,slice,windows,m,percentile,resamples,threshold,threshold_low,threshold_high,datapoints_to_alarm,evaluation_periods,false_alarms_per_quarter,false_alarms_seen_per_quarter
+DriftPSI,pair_median_distance,,61,4,0.99,5000,0.048,0.037,0.056,2,8,0.027,0.0
+DriftPSI,prediction,,92,4,0.99,5000,0.04,0.03,0.05,2,3,0.027,0.0
+MAE,,CBD,92,1,0.99,5000,11.7,10.9,12.2,2,3,0.027,0.0
+CbdFeeShare,,,92,1,,,0.01,,,1,1,0.0,0.0

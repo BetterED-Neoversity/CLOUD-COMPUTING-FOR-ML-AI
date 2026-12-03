@@ -1,0 +1,3 @@
+#!/bin/sh
+# SageMaker starts an inference container with the argument "serve".
+exec python3 /opt/program/server.py

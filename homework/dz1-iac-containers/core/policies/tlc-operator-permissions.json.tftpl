@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageTheTestFunctionOnly",
+      "Effect": "Allow",
+      "Action": ["lambda:CreateFunction", "lambda:TagResource", "lambda:GetFunction", "lambda:DeleteFunction"],
+      "Resource": "arn:aws:lambda:${region}:${account_id}:function:${test_function}"
+    }
+  ]
+}

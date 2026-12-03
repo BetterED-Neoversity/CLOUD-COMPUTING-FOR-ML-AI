@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ChangeStatusOfEtaVersions",
+      "Effect": "Allow",
+      "Action": "sagemaker:UpdateModelPackage",
+      "Resource": "${packages_arn}"
+    },
+    {
+      "Sid": "ReadEtaVersions",
+      "Effect": "Allow",
+      "Action": ["sagemaker:DescribeModelPackage", "sagemaker:ListModelPackages", "sagemaker:DescribeModelPackageGroup"],
+      "Resource": ["${group_arn}", "${packages_arn}"]
+    },
+    {
+      "Sid": "ReadEvaluation",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": ["arn:aws:s3:::${models_bucket}/tuning/*", "arn:aws:s3:::${models_bucket}/run*"]
+    }
+  ]
+}

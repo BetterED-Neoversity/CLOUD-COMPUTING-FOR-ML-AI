@@ -1,0 +1,2 @@
+signal,feature,slice,windows,m,percentile,resamples,threshold,threshold_low,threshold_high,datapoints_to_alarm,evaluation_periods,false_alarms_per_quarter,false_alarms_seen_per_quarter
+CbdFeeShare,,,92,1,,,0.01,,,1,1,0.0,0.0

@@ -1,0 +1,19 @@
+# Terraform: state, plans, your values and local provider copies stay out of git.
+# .terraform.lock.hcl is committed: everybody gets the same provider build.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+core/tfplan
+crash.log
+
+# Data of Topic 1 and local outputs
+data/*.parquet
+data/*.csv
+data/report.md
+data/report-t1.md
+data/.start-profile.jsonl
+
+# Python
+__pycache__/
+*.pyc

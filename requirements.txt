@@ -1,0 +1,16 @@
+# Local tools of the course repository. Install with `make setup`.
+# duckdb has the version that the practice instance of Topic 1 installs (lab/user-data.sh).
+duckdb==1.5.6
+pandas==3.0.6
+matplotlib==3.11.2
+jupyterlab==4.6.4
+# Topic 2: compiling the Kubeflow pipeline of homework 1 locally.
+kfp==2.17.0
+# Topic 4: the jobs of homework 2 locally, their tests and the launchers.
+pyarrow==25.0.1
+scikit-learn==1.9.1
+pyyaml==6.0.3
+pytest==9.1.1
+sagemaker==3.25.0
+# Topic 9: the lab scripts and their stubbed-client tests (the SDK brings the same version).
+boto3==1.43.114

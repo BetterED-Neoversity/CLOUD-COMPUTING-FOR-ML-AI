@@ -1,0 +1,59 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublishOnlyIntoTheMonitoringNamespace",
+      "Effect": "Allow",
+      "Action": "cloudwatch:PutMetricData",
+      "Resource": "*",
+      "Condition": { "StringEquals": { "cloudwatch:namespace": "${namespace}" } }
+    },
+    {
+      "Sid": "ListInputs",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${data_bucket}",
+      "Condition": { "StringLike": { "s3:prefix": ["${log_prefix}/*", "validated/green/*", "reports/monitoring/*", "reports/quality/*"] } }
+    },
+    {
+      "Sid": "ReadLogLabelsAndConfig",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::${data_bucket}/${log_prefix}/*",
+        "arn:aws:s3:::${data_bucket}/validated/green/*",
+        "arn:aws:s3:::${data_bucket}/reports/monitoring/config/*"
+      ]
+    },
+    {
+      "Sid": "PipelineCreatesJobsOnlyWithTheCourseTag",
+      "Effect": "Allow",
+      "Action": ["sagemaker:CreateProcessingJob", "sagemaker:AddTags"],
+      "Resource": "arn:aws:sagemaker:${region}:${account_id}:processing-job/*",
+      "Condition": { "StringEquals": { "aws:RequestTag/course": "cloud-ml" } }
+    },
+    {
+      "Sid": "PipelineWatchesJobsOfTheCourse",
+      "Effect": "Allow",
+      "Action": ["sagemaker:DescribeProcessingJob", "sagemaker:StopProcessingJob"],
+      "Resource": "arn:aws:sagemaker:${region}:${account_id}:processing-job/*",
+      "Condition": { "StringEquals": { "aws:ResourceTag/course": "cloud-ml" } }
+    },
+    {
+      "Sid": "PipelinePassesThisRoleToItsJob",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "${job_role}",
+      "Condition": { "StringEquals": { "iam:PassedToService": "sagemaker.amazonaws.com" } }
+    },
+    {
+      "Sid": "WriteReports",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::${data_bucket}/reports/monitoring/*",
+        "arn:aws:s3:::${data_bucket}/reports/quality/*"
+      ]
+    }
+  ]
+}

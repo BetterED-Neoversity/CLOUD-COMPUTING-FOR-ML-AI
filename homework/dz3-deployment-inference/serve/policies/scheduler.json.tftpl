@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StartReplay",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": "${replay_arn}"
+    },
+    {
+      "Sid": "SwitchReplayStart",
+      "Effect": "Allow",
+      "Action": "ssm:PutParameter",
+      "Resource": "${param_arn}"
+    },
+    {
+      "Sid": "DeleteRealtimeComparisonOnly",
+      "Effect": "Allow",
+      "Action": ["sagemaker:DeleteEndpoint", "sagemaker:DeleteEndpointConfig", "sagemaker:DeleteModel"],
+      "Resource": [
+        "arn:aws:sagemaker:${region}:${account_id}:endpoint/${realtime}*",
+        "arn:aws:sagemaker:${region}:${account_id}:endpoint-config/${realtime}*",
+        "arn:aws:sagemaker:${region}:${account_id}:model/${realtime}*"
+      ]
+    }
+  ]
+}

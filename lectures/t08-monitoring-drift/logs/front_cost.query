@@ -1,0 +1,4 @@
+filter type = "platform.report"
+| fields record.metrics.billedDurationMs / 1000 * record.metrics.memorySizeMB / 1024 as gb_seconds
+| stats count(*) as invocations, sum(gb_seconds) as gb_seconds_total by bin(1d) as day
+| sort day asc

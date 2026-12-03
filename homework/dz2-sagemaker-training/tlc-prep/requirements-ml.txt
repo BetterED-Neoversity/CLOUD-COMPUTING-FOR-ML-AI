@@ -1,0 +1,7 @@
+# Libraries of the SageMaker jobs of Topics 4-8 (processing target only).
+numpy==2.5.4
+pandas==3.0.6
+pyarrow==25.0.1
+scikit-learn==1.9.1
+# boto3 for the S3 If-None-Match marker of the build-trainset step of Topic 7 (the version the SDK pin brings)
+boto3==1.43.114

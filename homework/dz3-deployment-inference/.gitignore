@@ -1,0 +1,16 @@
+# local data and secrets of homework 3 (the evidence/ folder is what you submit)
+data/
+serve/.terraform/
+serve/terraform.tfvars
+serve/backend.hcl
+serve/image.auto.tfvars
+serve/replay.auto.tfvars
+serve/tfplan
+registry/.terraform/
+registry/terraform.tfvars
+registry/backend.hcl
+registry/tfplan
+registry/plan.json
+evidence/reference_jobs.json
+evidence/hw2_jobs.json
+hw3-evidence.zip

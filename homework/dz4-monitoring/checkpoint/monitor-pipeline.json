@@ -1,0 +1,149 @@
+{
+    "Version": "2020-12-01",
+    "Metadata": {},
+    "Parameters": [
+        {
+            "Name": "Day",
+            "Type": "String",
+            "DefaultValue": ""
+        }
+    ],
+    "PipelineExperimentConfig": null,
+    "MlflowConfig": null,
+    "Steps": [
+        {
+            "Name": "monitor",
+            "Type": "Processing",
+            "Arguments": {
+                "ProcessingResources": {
+                    "ClusterConfig": {
+                        "InstanceType": "ml.t3.medium",
+                        "InstanceCount": 1,
+                        "VolumeSizeInGB": 5
+                    }
+                },
+                "AppSpecification": {
+                    "ImageUri": "111122223333.dkr.ecr.us-east-1.amazonaws.com/tlc-example@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+                    "ContainerArguments": [
+                        "--log",
+                        "/opt/ml/processing/input/log",
+                        "--trips",
+                        "/opt/ml/processing/input/trips",
+                        "--train-stats",
+                        "/opt/ml/processing/input/stats",
+                        "--calibration",
+                        "/opt/ml/processing/input/config/calibration.csv",
+                        "--reference",
+                        "/opt/ml/processing/input/config/prediction_reference.json",
+                        "--zones",
+                        "/opt/ml/processing/input/config/taxi_zone_lookup.csv",
+                        "--cbd-zones",
+                        "/opt/ml/processing/input/config/cbd_zones.json",
+                        "--day",
+                        {
+                            "Get": "Parameters.Day"
+                        },
+                        "--out",
+                        "/opt/ml/processing/output",
+                        "--publish"
+                    ],
+                    "ContainerEntrypoint": [
+                        "python3",
+                        "/opt/ml/processing/input/code/monitor.py"
+                    ]
+                },
+                "RoleArn": "arn:aws:iam::111122223333:role/tlc-example-job",
+                "ProcessingInputs": [
+                    {
+                        "InputName": "log",
+                        "S3Input": {
+                            "S3Uri": "s3://tlc-example-data/predictions/",
+                            "LocalPath": "/opt/ml/processing/input/log",
+                            "S3DataType": "S3Prefix",
+                            "S3InputMode": "File",
+                            "S3DataDistributionType": "FullyReplicated",
+                            "S3CompressionType": "None"
+                        }
+                    },
+                    {
+                        "InputName": "trips",
+                        "S3Input": {
+                            "S3Uri": "s3://tlc-example-data/validated/green/",
+                            "LocalPath": "/opt/ml/processing/input/trips",
+                            "S3DataType": "S3Prefix",
+                            "S3InputMode": "File",
+                            "S3DataDistributionType": "FullyReplicated",
+                            "S3CompressionType": "None"
+                        }
+                    },
+                    {
+                        "InputName": "stats",
+                        "S3Input": {
+                            "S3Uri": "s3://tlc-example-data/features/example/train_stats.json",
+                            "LocalPath": "/opt/ml/processing/input/stats",
+                            "S3DataType": "S3Prefix",
+                            "S3InputMode": "File",
+                            "S3DataDistributionType": "FullyReplicated",
+                            "S3CompressionType": "None"
+                        }
+                    },
+                    {
+                        "InputName": "config",
+                        "S3Input": {
+                            "S3Uri": "s3://tlc-example-data/reports/monitoring/config/",
+                            "LocalPath": "/opt/ml/processing/input/config",
+                            "S3DataType": "S3Prefix",
+                            "S3InputMode": "File",
+                            "S3DataDistributionType": "FullyReplicated",
+                            "S3CompressionType": "None"
+                        }
+                    },
+                    {
+                        "InputName": "code",
+                        "S3Input": {
+                            "S3Uri": "s3://tlc-example-models/code/monitor/monitor.py",
+                            "LocalPath": "/opt/ml/processing/input/code",
+                            "S3DataType": "S3Prefix",
+                            "S3InputMode": "File",
+                            "S3DataDistributionType": "FullyReplicated",
+                            "S3CompressionType": "None"
+                        }
+                    }
+                ],
+                "ProcessingOutputConfig": {
+                    "Outputs": [
+                        {
+                            "OutputName": "report",
+                            "S3Output": {
+                                "S3Uri": "s3://tlc-example-data/reports/monitoring/",
+                                "LocalPath": "/opt/ml/processing/output",
+                                "S3UploadMode": "EndOfJob"
+                            }
+                        }
+                    ]
+                },
+                "Environment": {
+                    "MONITOR_NAMESPACE": "TLC/example",
+                    "AWS_DEFAULT_REGION": "us-east-1"
+                },
+                "StoppingCondition": {
+                    "MaxRuntimeInSeconds": 1800
+                },
+                "Tags": [
+                    {
+                        "Key": "course",
+                        "Value": "cloud-ml"
+                    },
+                    {
+                        "Key": "component",
+                        "Value": "monitor"
+                    },
+                    {
+                        "Key": "owner",
+                        "Value": "example"
+                    }
+                ]
+            }
+        }
+    ]
+}

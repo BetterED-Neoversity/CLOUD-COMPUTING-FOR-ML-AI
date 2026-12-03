@@ -1,0 +1,62 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WatchAndStopTheJobsOfTheCourse",
+      "Effect": "Allow",
+      "Action": [
+        "sagemaker:DescribeProcessingJob",
+        "sagemaker:StopProcessingJob",
+        "sagemaker:DescribeTrainingJob",
+        "sagemaker:StopTrainingJob",
+        "sagemaker:AddTags"
+      ],
+      "Resource": [
+        "arn:aws:sagemaker:${region}:${account_id}:processing-job/*",
+        "arn:aws:sagemaker:${region}:${account_id}:training-job/*"
+      ],
+      "Condition": {"StringEquals": {"aws:ResourceTag/course": "cloud-ml"}}
+    },
+    {
+      "Sid": "CreateJobsOnlyWithTheCourseTags",
+      "Effect": "Allow",
+      "Action": ["sagemaker:CreateProcessingJob", "sagemaker:CreateTrainingJob", "sagemaker:AddTags"],
+      "Resource": [
+        "arn:aws:sagemaker:${region}:${account_id}:processing-job/*",
+        "arn:aws:sagemaker:${region}:${account_id}:training-job/*"
+      ],
+      "Condition": {"StringEquals": {"aws:RequestTag/course": "cloud-ml"}}
+    },
+    {
+      "Sid": "RegisterNewVersions",
+      "Effect": "Allow",
+      "Action": [
+        "sagemaker:CreateModelPackage", "sagemaker:DescribeModelPackageGroup", "sagemaker:DescribeModelPackage",
+        "sagemaker:CreateModelPackageGroup", "sagemaker:AddTags"
+      ],
+      "Resource": ["${group_arn}", "${package_arns}"]
+    },
+    {
+      "Sid": "ReadTheServingImageForRegistration",
+      "Effect": "Allow",
+      "Action": ["ecr:BatchGetImage", "ecr:DescribeImages"],
+      "Resource": "${image_repo_arn}"
+    },
+    {
+      "Sid": "PassOnlyTheJobRoleToSageMaker",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "${job_role_arn}",
+      "Condition": {"StringEquals": {"iam:PassedToService": "sagemaker.amazonaws.com"}}
+    },
+    {
+      "Sid": "ReadPropertyFilesOfTheSteps",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::${models_bucket}/pipelines/eta-train/*",
+        "arn:aws:s3:::${data_bucket}/training-sets/*"
+      ]
+    }
+  ]
+}

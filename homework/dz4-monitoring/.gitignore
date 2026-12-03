@@ -1,0 +1,26 @@
+# downloaded data, local outputs and per-account files of homework 4
+data/
+out/
+monitor.env
+monitor.env.tmp
+observe/terraform.tfvars
+observe/backend.hcl
+observe/tfplan
+observe/anomaly-detector.json
+pipeline/terraform.tfvars
+pipeline/backend.hcl
+pipeline/tfplan
+pipeline/image.auto.tfvars
+monitor/config/taxi_zone_lookup.csv
+monitor/config/calibration.csv
+evidence/reports/
+evidence/scores/*.parquet
+# the archive goes to the LMS, it is not committed; evidence/ and evidence/local/ are
+hw4-evidence.zip
+
+# the provider lock files of the two stacks are committed on purpose
+!observe/.terraform.lock.hcl
+!pipeline/.terraform.lock.hcl
+# the evidence of the local route is committed: it must stay addable next to the ignored zip, parquet and tfvars
+!evidence/local/
+!evidence/local/**

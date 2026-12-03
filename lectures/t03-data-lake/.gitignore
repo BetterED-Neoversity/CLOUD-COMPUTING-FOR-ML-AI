@@ -1,0 +1,10 @@
+.terraform/
+data/*
+!data/.gitkeep
+evidence/*
+!evidence/.gitkeep
+out/
+tfplan
+backend.hcl
+terraform.tfvars
+image.auto.tfvars

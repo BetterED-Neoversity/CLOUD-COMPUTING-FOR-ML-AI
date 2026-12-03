@@ -1,0 +1,10 @@
+#!/bin/sh
+# SageMaker starts a training container with the argument "train". ModelTrainer of SDK v3 puts
+# its driver into the channel sm_drivers; a plain training job calls it through
+# ContainerEntrypoint, a trial of a tuning job cannot, so the image calls it here.
+set -e
+DRIVER=/opt/ml/input/data/sm_drivers/sm_train.sh
+test -f "$DRIVER" || { echo "no $DRIVER: start this image with ModelTrainer or HyperparameterTuner of SDK v3"; exit 1; }
+# The SDK template of sm_train.sh starts with an empty line, so its #!/bin/bash is not the first
+# line and sh would run it: call bash explicitly, as ModelTrainer does (/bin/bash -c ...).
+exec bash "$DRIVER"

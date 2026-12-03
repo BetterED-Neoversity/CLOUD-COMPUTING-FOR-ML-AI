@@ -1,0 +1,4 @@
+case,mode,observation,evidence_scope
+A07,ApplyGuardrail,Phone and IBAN masking markers present in INPUT and OUTPUT,Direct policy diagnostics on synthetic text
+A07,Signed student API,HTTP 200 with neither original synthetic value echoed,Client response without policy trace
+F01,Signed student API,"Rule trip_distance > 0. Rows with zero distance go to quarantine/ with positive_distance. When over 10% of rows violate at least one rule the whole file goes to quarantine/. The cause of zero distance cannot be established from the provided sources.",Answer cited the course reference

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+rag/.terraform/
+rag/tfplan
+rag/backend.hcl
+rag/terraform.tfvars
+rag/image.auto.tfvars
+rag/*.tfstate*
+evidence/*
+!evidence/.gitkeep
+docs/tlc/*.pdf

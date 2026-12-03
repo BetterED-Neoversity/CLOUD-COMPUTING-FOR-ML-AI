@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OnlyThisAccount",
+      "Effect": "Allow",
+      "Principal": { "Service": "${service}" },
+      "Action": "sts:AssumeRole",
+      "Condition": { "StringEquals": { "aws:SourceAccount": "${account_id}" } }
+    }
+  ]
+}

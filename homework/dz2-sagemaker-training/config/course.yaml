@@ -1,0 +1,43 @@
+# Settings of homework 2, read by the launchers in launch/.
+# Prices: AWS price list of Amazon SageMaker, us-east-1 (on-demand, per hour); current prices: AWS Pricing Calculator, https://calculator.aws/
+region: us-east-1
+
+windows:
+  train_from: "2024-10-01"
+  train_to: "2024-11-30"
+  valid_from: "2024-12-01"
+  valid_to: "2024-12-31"
+  test_from: "2025-01-01"
+  test_to: "2025-01-24"
+  holdout_from: "2025-01-25"   # 25-31 January 2025: replay holdout of Topic 6, never used here
+
+jobs:
+  features:   {instance_type: ml.t3.large,  instance_count: 1, max_runtime_s: 1800, volume_gb: 5}
+  training:   {instance_type: ml.m5.large,  instance_count: 1, max_runtime_s: 1800, max_wait_s: 3600, volume_gb: 5}
+  evaluation: {instance_type: ml.t3.medium, instance_count: 1, max_runtime_s: 1800, volume_gb: 5}
+
+prices_usd_per_hour:
+  ml.t3.medium: 0.05
+  ml.t3.large: 0.10
+  ml.m5.large: 0.115
+ml_storage_usd_per_gb_month:
+  training: 0.14
+  processing: 0.10
+
+# Two training runs with different hyperparameters (homework 2, basic level).
+runs:
+  run1: {max-iter: 300, step-iterations: 50, learning-rate: 0.1,  max-leaf-nodes: 31, seed: 42}
+  run2: {max-iter: 300, step-iterations: 50, learning-rate: 0.05, max-leaf-nodes: 63, seed: 42}
+
+# The interruption exercise: a long pause after each step leaves time to stop the job.
+interrupt:
+  hyperparameters: {max-iter: 300, step-iterations: 50, learning-rate: 0.1, max-leaf-nodes: 31, seed: 42, step-pause-seconds: 60}
+
+gates:
+  bootstrap_resamples: 1000
+  confidence: 0.95
+  non_inferiority_minutes: 0.05
+  min_slice_rows: 200
+  max_artifact_bytes: 50000000
+  max_latency_ratio: 1.2
+  train_budget_usd: 0.10

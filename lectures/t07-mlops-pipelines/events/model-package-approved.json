@@ -1,0 +1,17 @@
+{
+  "version": "0",
+  "id": "e7a1c0de-7a11-4e57-9a7e-approved0001",
+  "detail-type": "SageMaker Model Package State Change",
+  "source": "aws.sagemaker",
+  "account": "111122223333",
+  "time": "YYYY-MM-DDT10:00:00Z",
+  "region": "us-east-1",
+  "resources": ["arn:aws:sagemaker:us-east-1:111122223333:model-package/tlc-eta/3"],
+  "detail": {
+    "ModelPackageGroupName": "tlc-eta",
+    "ModelPackageVersion": 3,
+    "ModelPackageArn": "arn:aws:sagemaker:us-east-1:111122223333:model-package/tlc-eta/3",
+    "CreationTime": 1792490000000,
+    "ModelApprovalStatus": "Approved"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "read_on": "2026-10-16",
+  "region": "us-east-1",
+  "published": {
+    "AmazonSageMaker": "2026-10-16T04:40:14Z",
+    "AWSMachineLearningSavingsPlans": "2026-09-09T19:07:55Z",
+    "AmazonBedrock": "2026-10-14T03:30:16Z",
+    "AWSCloudTrail": "2026-09-11T12:45:31Z",
+    "AmazonAthena": "2026-09-11T12:44:08Z"
+  },
+  "instance": "ml.g6.xlarge",
+  "on_demand_hourly": {
+    "Train": 1.127,
+    "Host": 1.1267
+  },
+  "savings_plan_hourly": {
+    "1yr Partial Upfront": 0.873208,
+    "1yr All Upfront": 0.85575,
+    "3yr All Upfront": 0.5866,
+    "3yr Partial Upfront": 0.59857,
+    "1yr No Upfront": 0.916874,
+    "3yr No Upfront": 0.64645
+  },
+  "guardrail_per_text_unit": {
+    "Guardrail-AutomatedReasoningPolicyUnitsConsumed": 0.00017,
+    "Guardrail-ContentPolicyImageUnitsConsumed": 0.00075,
+    "Guardrail-ContentPolicyUnitsConsumed": 0.00015,
+    "Guardrail-ContextualGroundingPolicyUnitsConsumed": 0.0001,
+    "Guardrail-SensitiveInformationPolicyFreeUnitsConsumed": 0.0,
+    "Guardrail-SensitiveInformationPolicyPaidUnitsConsumed": 0.0001,
+    "Guardrail-TopicPolicyUnitsConsumed": 0.00015,
+    "Guardrail-WordPolicyUnitsConsumed": 0.0,
+    "GuardrailChecks-ContentFilterCheckUnitsConsumed": 7e-05,
+    "GuardrailChecks-PromptAttackCheckUnitsConsumed": 8e-05,
+    "GuardrailChecks-SensitiveInformationCheckUnitsConsumed": 0.0001
+  },
+  "cloudtrail_per_event": {
+    "PaidEventsRecorded": 2e-05,
+    "DataEventsRecorded": 1e-06
+  },
+  "athena_per_tb": 5.0
+}

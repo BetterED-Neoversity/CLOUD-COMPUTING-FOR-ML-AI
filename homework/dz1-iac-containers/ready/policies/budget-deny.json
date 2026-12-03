@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "NoNewPaidResources",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:RunInstances",
+        "ecs:RunTask",
+        "lambda:CreateFunction",
+        "sagemaker:Create*",
+        "bedrock:InvokeModel*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

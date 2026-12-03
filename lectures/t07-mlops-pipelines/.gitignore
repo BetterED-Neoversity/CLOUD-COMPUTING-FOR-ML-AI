@@ -1,0 +1,10 @@
+# produced by the lab: never commit
+out/
+evidence/*
+!evidence/.gitkeep
+pipeline/.terraform/
+pipeline/tfplan
+pipeline/backend.hcl
+pipeline/terraform.tfvars
+pipeline/*.auto.tfvars
+__pycache__/

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "monthly-manifest.schema.json",
+  "title": "Monthly manifest of validated data",
+  "description": "Written by the validator Lambda of Topic 3 (stack ingest) to s3://<data bucket>/validated/manifests/<dataset>/<yyyy-mm>.json with If-None-Match: *, after the validated file of the month is stored. One object per month: a duplicate delivery gets 412 and writes nothing, so Topic 7 sees one Object Created event per month. A deliberate revision (`make revise-month`) overwrites it with If-Match on the current ETag, which gives a new VersionId and a new event. Consumers: Topic 4 (reads validated/ and curated/ only through manifests), Topic 7 (EventBridge rule on Object Created under validated/manifests/).",
+  "type": "object",
+  "required": ["month", "key", "version_id", "sha256", "rows", "schema_version", "rules_commit"],
+  "properties": {
+    "month": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$", "description": "Month of the file, yyyy-mm, from the file name."},
+    "key": {"type": "string", "description": "Key of the validated file in the bucket data, e.g. validated/green/year=2024/month=12/green_tripdata_2024-12.parquet."},
+    "version_id": {"type": "string", "description": "S3 VersionId of the validated file (bucket data is versioned)."},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the validated file, hex."},
+    "checksum_sha256": {"type": "string", "description": "The same SHA-256 in base64, exactly as `aws s3api head-object --checksum-mode ENABLED` prints ChecksumSHA256."},
+    "rows": {"type": "integer", "minimum": 0, "description": "Rows in the validated file."},
+    "schema_version": {"type": "string", "description": "Version of the data contract the file passed, e.g. v1 (file tlc_prep/contracts/green_<version>.json)."},
+    "rules_commit": {"type": "string", "description": "Git commit of the rules when the image was built (RULES_COMMIT), otherwise sha256:<12 hex> of the contract and the rules module."},
+    "dataset": {"type": "string", "description": "Dataset name, e.g. green."},
+    "bucket": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["key", "version_id", "sha256", "rows"],
+      "properties": {
+        "key": {"type": "string", "description": "Key of the raw file, e.g. raw/green_tripdata_2024-12.parquet."},
+        "version_id": {"type": ["string", "null"]},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "rows": {"type": "integer", "minimum": 0}
+      }
+    },
+    "rows_quarantined": {"type": "integer", "minimum": 0, "description": "Rows of the raw file that broke a row rule; they are in quarantine/ with their reasons."},
+    "quarantine_key": {"type": ["string", "null"], "description": "Key of the rejected rows, or null when there are none."},
+    "rule_violations": {"type": "object", "additionalProperties": {"type": "integer"}, "description": "Rows that broke each rule (a row can break several)."},
+    "created_at": {"type": "string", "format": "date-time"},
+    "producer": {"type": "string", "description": "Function name and request id, or `local` for make restore-checkpoint."}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,6 @@
+-- Who changed the approval status of model packages, from which role, and was it refused?
+-- Management events of the trail of homework 1 (core). {database} and {since} (yyyy/MM/dd)
+-- are filled by scripts/audit.py; the filter on `timestamp` reads only those days.
+-- {prefix} is your name prefix: in the course account the trail holds the whole group, so the
+-- query keeps the calls made from your roles (<prefix>-…) only.
+-- TODO(A): select the time, the role (session issuer), the caller, the model package, the new status and the error of UpdateModelPackage events since {since}, made from roles named {prefix}-….

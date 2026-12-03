@@ -1,0 +1,12 @@
+# downloaded data, local outputs and per-account files of homework 4
+data/
+monitor.env
+monitor.env.tmp
+observe/terraform.tfvars
+observe/backend.hcl
+observe/tfplan
+observe/anomaly-detector.json
+monitor/config/taxi_zone_lookup.csv
+evidence/reports/
+evidence/scores/*.parquet
+evidence/local/

@@ -1,0 +1,2 @@
+# Runtime dependencies of both image targets. The duckdb version is the one the profiler of Topic 1 runs with, so both give the same report.
+duckdb==1.5.6
