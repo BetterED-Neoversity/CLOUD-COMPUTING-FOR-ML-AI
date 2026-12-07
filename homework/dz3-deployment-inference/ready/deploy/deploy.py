@@ -44,7 +44,8 @@ def find_version(sm, group, arn=None):
 
 
 def check_approved(package):
-    # TODO(A): refuse (raise Refused) a version whose ModelApprovalStatus is not "Approved", naming the ARN and the status
+    # TODO(A): refuse (raise Refused) a version whose ModelApprovalStatus is not "Approved"; the message starts with
+    # "<ARN> is <status>:" (step 1 of the homework looks for "<ARN> is PendingManualApproval:" in evidence/refused.txt)
     raise NotImplementedError("TODO(A) of homework 3: see the comment above")
 
 
